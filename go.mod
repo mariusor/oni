@@ -9,20 +9,20 @@ require (
 	git.sr.ht/~mariusor/cache v0.0.0-20260911160635-3a397efbb885
 	git.sr.ht/~mariusor/lw v0.0.0-20261123081753-504d91c384ed
 	git.sr.ht/~mariusor/mask v0.0.0-20250114195353-98705a6977b7
-	git.sr.ht/~mariusor/motley v0.0.0-20261101184237-4bf08007a09a
+	git.sr.ht/~mariusor/motley v0.0.0-20261206164918-382f91ef3e6e
 	git.sr.ht/~mariusor/servermux v0.0.0-20260730181755-b356bceeedee
 	git.sr.ht/~mariusor/sizefmt v0.0.0-20260506142007-654c9c8b3833
 	git.sr.ht/~mariusor/ssm v0.0.0-20261028091439-cc04caf574c4
-	git.sr.ht/~mariusor/storage-all v0.0.0-20261121152327-81f0fc85752b
+	git.sr.ht/~mariusor/storage-all v0.0.0-20261202101747-688a8b3cf543
 	git.sr.ht/~mariusor/wrapper v0.0.0-20260103185140-9873830de009
 	github.com/alecthomas/kong v1.16.1
 	github.com/elnormous/contenttype v1.0.4
 	github.com/evanw/esbuild v0.28.2
-	github.com/go-ap/activitypub v0.0.0-20261117195929-f28d9e613601
-	github.com/go-ap/auth v0.0.0-20261130124356-3b2dbca504f4
-	github.com/go-ap/client v0.0.0-20261120081857-63bcf50ed653
+	github.com/go-ap/activitypub v0.0.0-20261202082010-c4e0f9f03319
+	github.com/go-ap/auth v0.0.0-20261202091040-709f95f40d5a
+	github.com/go-ap/client v0.0.0-20261202085047-6ccef4500ba8
 	github.com/go-ap/errors v0.0.0-20261107170344-5391268d9d2c
-	github.com/go-ap/filters v0.0.0-20261120081820-5ee59de928b0
+	github.com/go-ap/filters v0.0.0-20261202082127-5bf2441e20a5
 	github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894
 	github.com/go-ap/processing v0.0.0-20261130114155-07d0df8bf911
 	github.com/go-chi/chi/v5 v5.5.0
@@ -37,7 +37,7 @@ require (
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef
 	github.com/valyala/fastjson v1.6.10
 	github.com/writeas/go-nodeinfo v1.0.0
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 	golang.org/x/oauth2 v0.38.0
 )
 
@@ -56,7 +56,7 @@ require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
 	github.com/charmbracelet/keygen v0.5.4 // indirect
-	github.com/charmbracelet/ultraviolet v0.0.0-20261125122737-8ed499892fb4 // indirect
+	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94 // indirect
 	github.com/charmbracelet/x/ansi v0.12.0 // indirect
 	github.com/charmbracelet/x/conpty v0.2.0 // indirect
 	github.com/charmbracelet/x/term v0.2.2 // indirect
@@ -72,13 +72,13 @@ require (
 	github.com/dgraph-io/ristretto/v2 v2.4.2 // indirect
 	github.com/dunglas/httpsfv v1.1.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
-	github.com/go-ap/cache v0.0.0-20261120081232-a7a4106226a4 // indirect
-	github.com/go-ap/storage-badger v0.0.0-20261121151448-04b0443bf183 // indirect
-	github.com/go-ap/storage-boltdb v0.0.0-20261121151020-c1a0ac30e515 // indirect
-	github.com/go-ap/storage-conformance-suite v0.0.0-20261123082408-df5c0ad5581e // indirect
-	github.com/go-ap/storage-fs v0.0.0-20261121150227-13f84aae2e5d // indirect
-	github.com/go-ap/storage-pg v0.0.0-20261121151955-e5e74655d878 // indirect
-	github.com/go-ap/storage-sqlite v0.0.0-20261121150638-5f9e35d4c474 // indirect
+	github.com/go-ap/cache v0.0.0-20261202082056-9f310830021e // indirect
+	github.com/go-ap/storage-badger v0.0.0-20261202100858-2099e89982aa // indirect
+	github.com/go-ap/storage-boltdb v0.0.0-20261202100829-8fc5b04562ad // indirect
+	github.com/go-ap/storage-conformance-suite v0.0.0-20261202091338-72e64d060812 // indirect
+	github.com/go-ap/storage-fs v0.0.0-20261202092452-f7e05d383207 // indirect
+	github.com/go-ap/storage-pg v0.0.0-20261202101434-cf9be7df1c49 // indirect
+	github.com/go-ap/storage-sqlite v0.0.0-20261202093234-866fe4068ccd // indirect
 	github.com/go-fed/httpsig v1.1.0 // indirect
 	github.com/go-logfmt/logfmt v0.6.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
@@ -105,7 +105,7 @@ require (
 	github.com/muesli/cancelreader v0.2.2 // indirect
 	github.com/muesli/reflow v0.3.0 // indirect
 	github.com/muesli/termenv v0.16.0 // indirect
-	github.com/ncruces/go-strftime v1.1.0 // indirect
+	github.com/ncruces/go-strftime v1.2.0 // indirect
 	github.com/pborman/uuid v1.2.1 // indirect
 	github.com/pires/go-proxyproto v0.16.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
@@ -119,11 +119,11 @@ require (
 	github.com/xo/terminfo v1.3.1 // indirect
 	go.etcd.io/bbolt v1.5.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
-	go.opentelemetry.io/otel v1.47.0 // indirect
-	go.opentelemetry.io/otel/log v1.47.0 // indirect
-	go.opentelemetry.io/otel/metric v1.47.0 // indirect
-	go.opentelemetry.io/otel/trace v1.47.0 // indirect
-	golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0 // indirect
+	go.opentelemetry.io/otel v1.48.0 // indirect
+	go.opentelemetry.io/otel/log v1.48.0 // indirect
+	go.opentelemetry.io/otel/metric v1.48.0 // indirect
+	go.opentelemetry.io/otel/trace v1.48.0 // indirect
+	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
 	golang.org/x/image v0.47.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
@@ -132,9 +132,9 @@ require (
 	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/neurosnap/sentences.v1 v1.0.7 // indirect
-	modernc.org/libc v1.82.14 // indirect
+	modernc.org/libc v1.83.0 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.1 // indirect
-	modernc.org/sqlite v1.63.0 // indirect
+	modernc.org/sqlite v1.64.0 // indirect
 	quamina.net/go/quamina/v2 v2.0.3 // indirect
 )
