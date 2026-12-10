@@ -3,7 +3,7 @@ module git.sr.ht/~mariusor/oni
 go 1.27
 
 require (
-	charm.land/bubbletea/v2 v2.2.0
+	charm.land/bubbletea/v2 v2.3.0
 	charm.land/ssh v0.4.3
 	charm.land/wish/v2 v2.0.6
 	git.sr.ht/~mariusor/cache v0.0.0-20260911160635-3a397efbb885
@@ -12,19 +12,19 @@ require (
 	git.sr.ht/~mariusor/motley v0.0.0-20261206164918-382f91ef3e6e
 	git.sr.ht/~mariusor/servermux v0.0.0-20260730181755-b356bceeedee
 	git.sr.ht/~mariusor/sizefmt v0.0.0-20260506142007-654c9c8b3833
-	git.sr.ht/~mariusor/ssm v0.0.0-20261028091439-cc04caf574c4
+	git.sr.ht/~mariusor/ssm v0.0.0-20261203154700-41acbdc2e8ee
 	git.sr.ht/~mariusor/storage-all v0.0.0-20261202101747-688a8b3cf543
 	git.sr.ht/~mariusor/wrapper v0.0.0-20260103185140-9873830de009
 	github.com/alecthomas/kong v1.16.1
 	github.com/elnormous/contenttype v1.0.4
 	github.com/evanw/esbuild v0.28.2
-	github.com/go-ap/activitypub v0.0.0-20261202082010-c4e0f9f03319
-	github.com/go-ap/auth v0.0.0-20261202091040-709f95f40d5a
-	github.com/go-ap/client v0.0.0-20261202085047-6ccef4500ba8
+	github.com/go-ap/activitypub v0.0.0-20261208120748-eeb6bbf20b75
+	github.com/go-ap/auth v0.0.0-20261208152440-78c40f8814ad
+	github.com/go-ap/client v0.0.0-20261208151126-a029559fc3a9
 	github.com/go-ap/errors v0.0.0-20261107170344-5391268d9d2c
-	github.com/go-ap/filters v0.0.0-20261202082127-5bf2441e20a5
+	github.com/go-ap/filters v0.0.0-20261208133041-4aa7cca16f66
 	github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894
-	github.com/go-ap/processing v0.0.0-20261130114155-07d0df8bf911
+	github.com/go-ap/processing v0.0.0-20261209134856-f2dbf1ff38c4
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/go-chi/cors v1.2.2
 	github.com/google/uuid v1.6.0
@@ -37,7 +37,7 @@ require (
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef
 	github.com/valyala/fastjson v1.6.10
 	github.com/writeas/go-nodeinfo v1.0.0
-	golang.org/x/crypto v0.60.0
+	golang.org/x/crypto v0.61.0
 	golang.org/x/oauth2 v0.38.0
 )
 
@@ -72,10 +72,10 @@ require (
 	github.com/dgraph-io/ristretto/v2 v2.4.2 // indirect
 	github.com/dunglas/httpsfv v1.1.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
-	github.com/go-ap/cache v0.0.0-20261202082056-9f310830021e // indirect
+	github.com/go-ap/cache v0.0.0-20261208130754-13a13e0cac70 // indirect
 	github.com/go-ap/storage-badger v0.0.0-20261202100858-2099e89982aa // indirect
 	github.com/go-ap/storage-boltdb v0.0.0-20261202100829-8fc5b04562ad // indirect
-	github.com/go-ap/storage-conformance-suite v0.0.0-20261202091338-72e64d060812 // indirect
+	github.com/go-ap/storage-conformance-suite v0.0.0-20261208171933-e4b1e5c544af // indirect
 	github.com/go-ap/storage-fs v0.0.0-20261202092452-f7e05d383207 // indirect
 	github.com/go-ap/storage-pg v0.0.0-20261202101434-cf9be7df1c49 // indirect
 	github.com/go-ap/storage-sqlite v0.0.0-20261202093234-866fe4068ccd // indirect
@@ -99,7 +99,7 @@ require (
 	github.com/mariusor/bubbles-tree v0.0.0-20260804092904-048968f1532d // indirect
 	github.com/mariusor/qstring v0.0.0-20200204164351-5a99d46de39d // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/mattn/go-runewidth v0.0.31 // indirect
+	github.com/mattn/go-runewidth v0.0.32 // indirect
 	github.com/mattn/go-sqlite3 v1.14.53 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
 	github.com/muesli/cancelreader v0.2.2 // indirect
@@ -117,7 +117,7 @@ require (
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/writeas/go-webfinger v1.1.0 // indirect
 	github.com/xo/terminfo v1.3.1 // indirect
-	go.etcd.io/bbolt v1.5.0 // indirect
+	go.etcd.io/bbolt v1.5.1 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
 	go.opentelemetry.io/otel v1.48.0 // indirect
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
@@ -125,11 +125,11 @@ require (
 	go.opentelemetry.io/otel/trace v1.48.0 // indirect
 	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
 	golang.org/x/image v0.47.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/term v0.48.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/neurosnap/sentences.v1 v1.0.7 // indirect
 	modernc.org/libc v1.83.0 // indirect
