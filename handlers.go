@@ -98,7 +98,8 @@ func (o *oni) setupRoutes() {
 	m := chi.NewMux()
 
 	rl := o.Logger.WithContext(lw.Ctx{"log": "req"})
-	m.Use(o.OutOfOrderMw)
+	m.Use( /*SetRequestHost(o), CleanRequestPath,*/ o.OutOfOrderMw)
+
 	m.Use(Log(rl), c.Handler)
 
 	o.setupActivityPubRoutes(m)
@@ -109,6 +110,49 @@ func (o *oni) setupRoutes() {
 	m.Mount("/debug", middleware.Profiler())
 
 	o.m = m
+}
+
+func CleanRequestPath(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		rctx := chi.RouteContext(r.Context())
+
+		routePath := rctx.RoutePath
+		if routePath == "" {
+			if r.URL.RawPath != "" {
+				routePath = r.URL.RawPath
+			} else {
+				routePath = r.URL.Path
+			}
+		}
+		rctx.RoutePath = filepath.Clean(routePath)
+
+		next.ServeHTTP(w, r)
+	})
+}
+
+func SetRequestHost(f *oni) func(next http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			foundHost := false
+			foundForwardedHost := false
+			forwardedHost := r.Header.Get("X-Forwarded-Host")
+			for _, base := range f.a {
+				if strings.Contains(string(base.ID), r.Host) {
+					foundHost = true
+				}
+				if forwardedHost != "" && strings.Contains(string(base.ID), forwardedHost) {
+					foundForwardedHost = true
+				}
+			}
+
+			if !foundHost && foundForwardedHost {
+				r = r.WithContext(context.WithValue(r.Context(), "X-Original-Host", r.Host))
+				r.Host = forwardedHost
+			}
+
+			next.ServeHTTP(w, r)
+		})
+	}
 }
 
 func (o *oni) setupStaticRoutes(m chi.Router) {
@@ -520,12 +564,16 @@ func (o *oni) ValidateRequest(r *http.Request) (vocab.Actor, error) {
 			o.Logger.WithContext(lw.Ctx{"log": "auth", "err": fmt.Sprintf("%+v", err)}).Warnf("Failed to load actor")
 		}
 
-		cl := o.Client(o.oniActor(r), lw.Ctx{"log": "actorfetch"})
-		act, err := cl.Actor(r.Context(), fetched.GetID())
-		if err == nil {
-			return author, errors.NewUnauthorized(err, "authorized Actor is invalid")
+		if !vocab.IsNil(fetched) {
+			cl := o.Client(o.oniActor(r), lw.Ctx{"log": "actorfetch"})
+			act, err := cl.Actor(r.Context(), fetched.GetID())
+			if err == nil {
+				return author, errors.NewUnauthorized(err, "authorized Actor is invalid")
+			}
+			if !vocab.IsNil(act) {
+				author = *act
+			}
 		}
-		author = *act
 	}
 
 	if author.Equals(auth.AnonymousActor) {
