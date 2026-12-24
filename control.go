@@ -18,7 +18,7 @@ import (
 	"git.sr.ht/~mariusor/lw"
 	"git.sr.ht/~mariusor/storage-all"
 	vocab "github.com/go-ap/activitypub"
-	"github.com/go-ap/auth"
+	"github.com/go-ap/activitypub/build"
 	"github.com/go-ap/client"
 	"github.com/go-ap/client/debug"
 	"github.com/go-ap/client/s2s"
@@ -451,26 +451,20 @@ func (c *Control) AddActorWithPassword(p *vocab.Person, pw []byte, author vocab.
 	if c.Storage == nil {
 		return nil, errors.Errorf("invalid storage backend")
 	}
-	if author.GetLink().Equals(auth.AnonymousActor.GetLink(), false) {
+	authorIRI := author.GetID()
+	if authorIRI.Equal(vocab.PublicNS) {
 		return nil, errors.Errorf("invalid parent actor")
 	}
 
-	createdAt := TimeNow()
-	create := vocab.Activity{
-		Type:    vocab.CreateType,
-		To:      vocab.ItemCollection{vocab.PublicNS},
-		Actor:   author,
-		Updated: createdAt,
-		Object:  p,
-	}
-	if create.AttributedTo == nil {
-		create.AttributedTo = author.GetLink()
-	}
-	if !create.CC.Contains(author.GetLink()) {
-		_ = create.CC.Append(author.GetLink())
-	}
+	create := build.Create(
+		build.WithTo(vocab.PublicNS),
+		build.WithActor(author),
+		build.WithObject(p),
+		build.WithCC(authorIRI),
+		build.WithAttributedTo(authorIRI),
+	)
 
-	outbox := vocab.Outbox.Of(author)
+	outbox := vocab.Outbox.IRI(author)
 	if vocab.IsNil(outbox) {
 		return nil, errors.Newf("unable to find Actor's outbox: %s", author)
 	}
@@ -483,8 +477,9 @@ func (c *Control) AddActorWithPassword(p *vocab.Person, pw []byte, author vocab.
 		processing.WithIDGenerator(GenerateID),
 		processing.WithIRI(author.ID),
 		processing.WithoutInboundCollectionValidation,
+		processing.WithTimeFn(TimeNow),
 	)
-	if _, err := ap.ProcessClientActivity(create, author, outbox.GetLink()); err != nil {
+	if _, err := ap.ProcessClientActivity(create, author, outbox); err != nil {
 		return nil, err
 	}
 
