@@ -506,6 +506,8 @@ func (o *oni) ValidateRequest(r *http.Request) (vocab.Actor, error) {
 	if loaded, ok := r.Context().Value(authorizedActorCtxKey).(vocab.Actor); ok {
 		author = loaded
 	} else {
+		// NOTE(marius): don't use the current oni actor for checking the authorized actor
+		// as it might trigger a key fetch loop.
 		solver := auth.Verifier(
 			auth.WithClient(o.Client(auth.AnonymousActor, lw.Ctx{"log": "keyfetch"})),
 			auth.WithStorage(o.Storage),
@@ -517,14 +519,20 @@ func (o *oni) ValidateRequest(r *http.Request) (vocab.Actor, error) {
 		if err != nil {
 			o.Logger.WithContext(lw.Ctx{"log": "auth", "err": fmt.Sprintf("%+v", err)}).Warnf("Failed to load actor")
 		}
-		*r = *r.WithContext(context.WithValue(r.Context(), authorizedActorCtxKey, fetched))
-		author = fetched
+
+		cl := o.Client(o.oniActor(r), lw.Ctx{"log": "actorfetch"})
+		act, err := cl.Actor(r.Context(), fetched.GetID())
+		if err == nil {
+			return author, errors.NewUnauthorized(err, "authorized Actor is invalid")
+		}
+		author = *act
 	}
 
 	if author.Equals(auth.AnonymousActor) {
 		return author, errors.Unauthorizedf("authorized Actor is invalid")
 	}
 
+	*r = *r.WithContext(context.WithValue(r.Context(), authorizedActorCtxKey, author))
 	return author, nil
 }
 
@@ -763,14 +771,26 @@ func (o *oni) loadAuthorizedActor(r *http.Request, oniActor vocab.Actor) (vocab.
 		if rawJson, err := url.QueryUnescape(cookieAuth.Value); err == nil {
 			tok := new(oauth2.Token)
 			if err = json.Unmarshal([]byte(rawJson), tok); err == nil {
-				if act, err := s.VerifyAccessCode(tok.AccessToken); err == nil && !auth.AnonymousActor.Equals(act) {
+				if act, err = s.VerifyAccessCode(tok.AccessToken); err == nil && !auth.AnonymousActor.Equals(act) {
 					return act, nil
 				}
 			}
 		}
 	}
 	s := auth.Verifier(initFns...)
-	return s.Verify(r)
+	maybeAct, err := s.Verify(r)
+	if err != nil {
+		return act, err
+	}
+	if auth.AnonymousActor.ID.Equal(maybeAct.GetID()) {
+		return act, nil
+	}
+
+	dAct, err := cl.Actor(r.Context(), maybeAct.GetID())
+	if err != nil {
+		return act, err
+	}
+	return *dAct, nil
 }
 
 func checkOriginForBlockedActors(r *http.Request, origin string) bool {
@@ -826,10 +846,10 @@ func (o *oni) StopBlocked(next http.Handler) http.Handler {
 			blocked := o.loadBlockedActors(oniActor)
 			act, err := o.loadAuthorizedActor(r, oniActor)
 			if err != nil {
-				o.Logger.WithContext(lw.Ctx{"actor": act.ID, "by": oniActor.ID, "log": "auth", "err": fmt.Sprintf("%+v", err)}).Warnf("Failed to load actor")
+				o.Logger.WithContext(lw.Ctx{"by": oniActor.ID, "log": "auth", "err": err}).Debugf("Failed to load actor")
 			}
 			ctx := context.WithValue(r.Context(), blockedActorsCtxKey, blocked)
-			if !act.GetLink().Equal(auth.AnonymousActor.GetLink()) {
+			if !act.ID.Equal(auth.AnonymousActor.GetLink()) {
 				ctx = context.WithValue(ctx, authorizedActorCtxKey, act)
 				for _, blockedIRI := range blocked {
 					if blockedIRI.Contains(act.ID, false) {
