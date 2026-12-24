@@ -842,25 +842,29 @@ func (o *oni) StopBlocked(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		oniActor := o.oniActor(r)
 
-		if !oniActor.Equals(auth.AnonymousActor) {
+		if !oniActor.ID.Equal(vocab.PublicNS) {
 			blocked := o.loadBlockedActors(oniActor)
-			act, err := o.loadAuthorizedActor(r, oniActor)
-			if err != nil {
-				o.Logger.WithContext(lw.Ctx{"by": oniActor.ID, "log": "auth", "err": err}).Debugf("Failed to load actor")
-			}
-			ctx := context.WithValue(r.Context(), blockedActorsCtxKey, blocked)
-			if !act.ID.Equal(auth.AnonymousActor.GetLink()) {
-				ctx = context.WithValue(ctx, authorizedActorCtxKey, act)
-				for _, blockedIRI := range blocked {
-					if blockedIRI.Contains(act.ID, false) {
-						o.Logger.WithContext(lw.Ctx{"actor": act.ID, "by": oniActor.ID}).Warnf("Blocked")
-						o.Error(errors.NotFoundf("nothing to see here, please move along")).ServeHTTP(w, r)
-						return
+			if len(blocked) > 0 {
+				act, err := o.loadAuthorizedActor(r, oniActor)
+				if err != nil {
+					o.Logger.WithContext(lw.Ctx{"by": oniActor.ID, "log": "auth", "err": err}).Debugf("Failed to load actor")
+				}
+				ctx := context.WithValue(r.Context(), blockedActorsCtxKey, blocked)
+				if !act.ID.Equal(vocab.PublicNS) {
+					ctx = context.WithValue(ctx, authorizedActorCtxKey, act)
+					for _, blockedIRI := range blocked {
+						if blockedIRI.Equal("") || blockedIRI.Equal(vocab.PublicNS) {
+							continue
+						}
+						if act.ID.Contains(blockedIRI, false) {
+							o.Logger.WithContext(lw.Ctx{"actor": act.ID, "by": oniActor.ID}).Warnf("Blocked")
+							o.Error(errors.NotFoundf("nothing to see here, please move along")).ServeHTTP(w, r)
+							return
+						}
 					}
 				}
+				r = r.WithContext(ctx)
 			}
-
-			r = r.WithContext(ctx)
 		}
 		next.ServeHTTP(w, r)
 	})
