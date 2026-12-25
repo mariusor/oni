@@ -567,7 +567,7 @@ func (o *oni) ValidateRequest(r *http.Request) (vocab.Actor, error) {
 		if !vocab.IsNil(fetched) {
 			cl := o.Client(o.oniActor(r), lw.Ctx{"log": "actorfetch"})
 			act, err := cl.Actor(r.Context(), fetched.GetID())
-			if err == nil {
+			if err != nil {
 				return author, errors.NewUnauthorized(err, "authorized Actor is invalid")
 			}
 			if !vocab.IsNil(act) {
@@ -1012,7 +1012,7 @@ func (o *oni) oniActor(r *http.Request) vocab.Actor {
 	result := auth.AnonymousActor
 	maybeActor, err := o.Storage.Load(reqIRI)
 	if err == nil {
-		if actor, err := vocab.ToActor(maybeActor); err == nil && !auth.AnonymousActor.Equals(actor) {
+		if actor, err := vocab.ToActor(maybeActor); err == nil && !vocab.IsNil(actor) {
 			result = *actor
 			o.a = append(o.a, result)
 		}
@@ -1206,10 +1206,30 @@ func (o *oni) ProcessActivity() processing.ActivityHandlerFn {
 			return it, http.StatusInternalServerError, errors.BadRequestf("unable to unmarshal JSON request")
 		}
 
+		oniCollectionCheckFn := func(actor, col vocab.Item) error {
+			colIRI := col.GetID()
+			switch {
+			case processing.IsInbox(colIRI):
+				if author.ID.Equals(actor.GetID(), false) {
+					return nil
+				}
+			case processing.IsOutbox(colIRI):
+				actorOutboxIRI := vocab.Outbox.IRI(actor)
+				if actorOutboxIRI.Equals(colIRI, false) {
+					return nil
+				}
+			}
+			return errors.Unauthorizedf("actor is not authorized to access collection %s", colIRI)
+		}
+
 		processor := processing.New(
+			processing.WithIDGenerator(GenerateID),
 			processing.WithLogger(o.Logger.WithContext(lctx, lw.Ctx{"log": "processing"})),
-			processing.WithClient(o.Client(actor, lctx)), processing.WithStorage(o.Storage),
-			processing.WithIDGenerator(GenerateID), processing.WithLocalIRIChecker(o.IRIHasLocalParent()),
+			processing.WithClient(o.Client(actor, lctx)),
+			processing.WithStorage(o.Storage),
+			processing.WithLocalIRIChecker(o.IRIHasLocalParent()),
+			processing.WithTimeFn(TimeNow),
+			processing.WithCollectionAuthorizationCheck(oniCollectionCheckFn),
 		)
 
 		if it, err = processor.ProcessActivity(it, author, receivedIn); err != nil {

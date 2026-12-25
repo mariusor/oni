@@ -384,8 +384,11 @@ func (c *Control) UpdateActorKey(actor *vocab.Actor) (*vocab.Actor, error) {
 	p := processing.New(
 		processing.WithIDGenerator(GenerateID),
 		processing.WithLogger(l.WithContext(lw.Ctx{"log": "processing"})),
-		processing.WithIRI(actor.ID), processing.WithClient(cl), processing.WithStorage(st),
+		processing.WithIRI(actor.ID),
+		processing.WithClient(cl),
+		processing.WithStorage(st),
 		processing.WithLocalIRIChecker(c.IRIHasLocalParent()),
+		processing.WithTimeFn(TimeNow),
 	)
 
 	var err error
@@ -471,11 +474,12 @@ func (c *Control) AddActorWithPassword(p *vocab.Person, pw []byte, author vocab.
 
 	lwCtx := lw.Ctx{"op": "bootstrap"}
 	ap := processing.New(
+		processing.WithIDGenerator(GenerateID),
 		processing.WithLogger(c.Logger.WithContext(lwCtx)),
+		processing.WithIRI(author.ID),
 		processing.WithClient(c.Client(author, lwCtx)),
 		processing.WithStorage(c.Storage),
-		processing.WithIDGenerator(GenerateID),
-		processing.WithIRI(author.ID),
+		processing.WithLocalIRIChecker(c.IRIHasLocalParent()),
 		processing.WithoutInboundCollectionValidation,
 		processing.WithTimeFn(TimeNow),
 	)

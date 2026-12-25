@@ -9,22 +9,22 @@ require (
 	git.sr.ht/~mariusor/cache v0.0.0-20260911160635-3a397efbb885
 	git.sr.ht/~mariusor/lw v0.0.0-20261218112423-270e2feb6431
 	git.sr.ht/~mariusor/mask v0.0.0-20250114195353-98705a6977b7
-	git.sr.ht/~mariusor/motley v0.0.0-20261224112833-0687592f0fb3
+	git.sr.ht/~mariusor/motley v0.0.0-20261225120229-a1c9440c3c41
 	git.sr.ht/~mariusor/servermux v0.0.0-20261220135757-cfa711d67c74
 	git.sr.ht/~mariusor/sizefmt v0.0.0-20260506142007-654c9c8b3833
 	git.sr.ht/~mariusor/ssm v0.0.0-20261203154700-41acbdc2e8ee
-	git.sr.ht/~mariusor/storage-all v0.0.0-20261224111028-b21d4a62882c
+	git.sr.ht/~mariusor/storage-all v0.0.0-20261225115735-6c37d2d39963
 	git.sr.ht/~mariusor/wrapper v0.0.0-20260103185140-9873830de009
 	github.com/alecthomas/kong v1.16.1
 	github.com/elnormous/contenttype v1.0.4
 	github.com/evanw/esbuild v0.28.2
-	github.com/go-ap/activitypub v0.0.0-20261223191506-5c3003f5d1f7
-	github.com/go-ap/auth v0.0.0-20261223192217-b7ce6ad4a4bf
-	github.com/go-ap/client v0.0.0-20261223192121-562d21672848
+	github.com/go-ap/activitypub v0.0.0-20261225113052-b7bbc95d8ffd
+	github.com/go-ap/auth v0.0.0-20261225114141-1206562451d8
+	github.com/go-ap/client v0.0.0-20261225114047-df5bc52b69bb
 	github.com/go-ap/errors v0.0.0-20261107170344-5391268d9d2c
-	github.com/go-ap/filters v0.0.0-20261223191858-6f47233c4be3
+	github.com/go-ap/filters v0.0.0-20261225113525-a5dc3217838d
 	github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894
-	github.com/go-ap/processing v0.0.0-20261224181232-1870a53a2d71
+	github.com/go-ap/processing v0.0.0-20261225114356-4d1abf241abb
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/go-chi/cors v1.2.2
 	github.com/google/uuid v1.6.0
@@ -73,12 +73,12 @@ require (
 	github.com/dunglas/httpsfv v1.1.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/go-ap/cache v0.0.0-20261223191729-d76eb2a30df6 // indirect
-	github.com/go-ap/storage-badger v0.0.0-20261224103153-998698e03735 // indirect
-	github.com/go-ap/storage-boltdb v0.0.0-20261224103117-966485ecfadd // indirect
-	github.com/go-ap/storage-conformance-suite v0.0.0-20261223192336-e7440f4e57b9 // indirect
-	github.com/go-ap/storage-fs v0.0.0-20261224102551-851b75f3ff92 // indirect
-	github.com/go-ap/storage-pg v0.0.0-20261224104956-ba5acf9ebb3e // indirect
-	github.com/go-ap/storage-sqlite v0.0.0-20261224102753-f3bdeec5c639 // indirect
+	github.com/go-ap/storage-badger v0.0.0-20261225114845-e4af3297b2fb // indirect
+	github.com/go-ap/storage-boltdb v0.0.0-20261225114916-606f452355fd // indirect
+	github.com/go-ap/storage-conformance-suite v0.0.0-20261225114301-cce08d2d88fb // indirect
+	github.com/go-ap/storage-fs v0.0.0-20261225114605-6ee07feeceb7 // indirect
+	github.com/go-ap/storage-pg v0.0.0-20261225115435-6d1547d7b3f7 // indirect
+	github.com/go-ap/storage-sqlite v0.0.0-20261225114814-29b310861cad // indirect
 	github.com/go-fed/httpsig v1.1.0 // indirect
 	github.com/go-logfmt/logfmt v0.6.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
@@ -89,7 +89,7 @@ require (
 	github.com/hashicorp/golang-lru v1.0.2 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
-	github.com/jackc/pgx/v5 v5.13.0 // indirect
+	github.com/jackc/pgx/v5 v5.14.0 // indirect
 	github.com/jackc/puddle/v2 v2.2.4 // indirect
 	github.com/jdkato/prose v1.2.1 // indirect
 	github.com/joho/godotenv v1.5.1 // indirect
@@ -132,7 +132,7 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/neurosnap/sentences.v1 v1.0.7 // indirect
-	modernc.org/libc v1.83.4 // indirect
+	modernc.org/libc v1.83.5 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.2 // indirect
 	modernc.org/sqlite v1.64.0 // indirect

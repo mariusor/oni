@@ -854,7 +854,7 @@ func defaultGrantTypes() []osin.AccessRequestType {
 func HandleOauthAuthorizationServer(o *oni) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
 		actor := o.oniActor(r)
-		if actor.Equals(auth.AnonymousActor) {
+		if actor.ID.Equal(vocab.PublicNS) {
 			o.Error(errors.NotFoundf("not found")).ServeHTTP(w, r)
 			return
 		}
