@@ -24,7 +24,7 @@ require (
 	github.com/go-ap/errors v0.0.0-20261107170344-5391268d9d2c
 	github.com/go-ap/filters v0.0.0-20261225113525-a5dc3217838d
 	github.com/go-ap/jsonld v0.0.0-20261107170435-a7bb5ba3f894
-	github.com/go-ap/processing v0.0.0-20261225114356-4d1abf241abb
+	github.com/go-ap/processing v0.0.0-20261225125931-7592a2765396
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/go-chi/cors v1.2.2
 	github.com/google/uuid v1.6.0

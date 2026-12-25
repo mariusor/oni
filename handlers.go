@@ -944,9 +944,10 @@ func (o *oni) ActivityPubItem(w http.ResponseWriter, r *http.Request) {
 				obChecks := make(filters.Checks, 0)
 				obChecks = append(obChecks, filters.NotNilItem)
 				if vocab.Outbox == whichCollection {
+					// NOTE(marius): when viewing the ONI actor's outbox don't show replies to other objects.
 					obChecks = append(obChecks, filters.NilInReplyTo)
 				}
-				if filtersCreateUpdate(checks) && !iriHasObjectTypeFilter(iri) {
+				if /*filtersCreateUpdate(checks) &&*/ !iriHasObjectTypeFilter(iri) {
 					obChecks = append(obChecks, filters.HasType(validObjectTypes...))
 				}
 				checks = append(checks, filters.HasType(vocab.CreateType, vocab.UpdateType, vocab.AnnounceType))
